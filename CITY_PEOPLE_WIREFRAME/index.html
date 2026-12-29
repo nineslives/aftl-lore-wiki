@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d12">
+  <meta name="description" content="A cidade e seus moradores — um panorama da vida cotidiana, dos pequenos negócios e da nova classe média de Night City.">
+  <title>A cidade e seus moradores // Afterlife Roleplay</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://cdn.mos.cms.futurecdn.net" crossorigin>
+  <style>
+    /* Página secundária — mantém os tokens e componentes da Lore Wiki principal. */
+    .hero--category { min-height: clamp(390px, 43vw, 540px); }
+    .hero--category .hero__image { object-position: center 46%; }
+    .hero--category .hero__content { width: min(900px, 88%); }
+    .hero--category h1 { max-width: 900px; font-size: clamp(3rem, 8.2vw, 7rem); line-height: .9; }
+    .hero--category .hero__lead { max-width: 610px; }
+    .hero__breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; color: var(--muted); font: 9px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .hero__breadcrumb a { color: var(--cyan); text-decoration: none; }
+    .hero__breadcrumb a:hover { color: var(--coral); }
+    .hero__breadcrumb span { color: var(--coral); }
+
+    .topic-index { padding: clamp(38px, 5.5vw, 66px) 0 24px; }
+    .topic-index__heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .topic-index__heading h2 { margin: 8px 0 0; font: 900 clamp(1.8rem, 4vw, 2.65rem)/.98 var(--display); letter-spacing: -.04em; text-transform: uppercase; }
+    .topic-index__note { max-width: 310px; margin: 0 0 3px; color: var(--muted); font: 9px/1.6 var(--mono); text-align: right; text-transform: uppercase; }
+    .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .topic-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 178px; padding: 22px 22px 17px; overflow: hidden; border: 1px solid var(--line); color: var(--text); text-decoration: none; background: linear-gradient(145deg, rgba(20,33,42,.98), rgba(8,14,19,.98)); isolation: isolate; }
+    .topic-card::before { content: ""; position: absolute; top: 0; left: 0; width: 74px; height: 3px; background: var(--coral); }
+    .topic-card::after { content: ""; position: absolute; right: -25px; bottom: -47px; width: 125px; height: 125px; border: 1px solid rgba(99,231,242,.15); transform: rotate(45deg); z-index: -1; }
+    .topic-card:hover { border-color: var(--cyan); box-shadow: 0 15px 35px rgba(0,0,0,.23); transform: translateY(-3px); }
+    .topic-card:focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+    .topic-card__top { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font: 9px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .topic-card__index { color: var(--cyan); }
+    .topic-card__symbol { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(99,231,242,.34); color: var(--cyan); background: rgba(99,231,242,.06); font: 16px/1 var(--mono); }
+    .topic-card h3 { max-width: 260px; margin: 24px 0 17px; font: 900 clamp(1.35rem, 2.5vw, 2rem)/.98 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
+    .topic-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(68,97,111,.4); color: var(--coral); font: 700 8px/1.4 var(--mono); letter-spacing: .1em; }
+    .topic-card__foot b { color: var(--cyan); font-size: 15px; }
+    .topic-index__caption { margin: 13px 0 0; color: var(--muted); font: 9px/1.5 var(--mono); }
+
+    .category-context { position: relative; margin: 28px 0 58px; padding: clamp(24px, 4.5vw, 52px); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(17,28,37,.96), rgba(8,14,19,.98)); }
+    .category-context::before { content: ""; position: absolute; top: -1px; left: 0; width: 150px; height: 3px; background: var(--coral); }
+    .category-context__head { display: flex; align-items: start; justify-content: space-between; gap: 28px; padding-bottom: 25px; border-bottom: 1px solid rgba(68,97,111,.42); }
+    .category-context h2 { margin: 9px 0 0; font: 900 clamp(2rem, 4.3vw, 3.2rem)/.98 var(--display); letter-spacing: -.045em; text-transform: uppercase; }
+    .category-context__dek { max-width: 690px; margin: 13px 0 0; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
+    .category-stamp { display: grid; justify-items: center; flex: 0 0 78px; padding: 10px 8px; border: 1px solid rgba(255,98,107,.42); color: var(--coral); font-family: var(--mono); transform: rotate(2deg); }
+    .category-stamp span { font-size: 8px; letter-spacing: .12em; }
+    .category-stamp strong { font: 900 28px/1 var(--display); }
+    .category-stamp small { margin-top: 5px; color: var(--muted); font-size: 7px; }
+    .category-copy { max-width: 900px; padding-top: 25px; }
+    .category-copy p { margin: 0 0 17px; color: var(--text-soft); font-size: 14px; line-height: 1.86; }
+    .category-copy .category-lead { color: var(--text); font-size: 17px; line-height: 1.7; }
+    .category-copy h3 { margin: 32px 0 11px; color: var(--text); font: 850 21px/1.12 var(--display); letter-spacing: .015em; text-transform: uppercase; }
+    .category-copy h3::before { content: "// "; color: var(--coral); font: 700 .76em/1 var(--mono); }
+    .category-copy em { color: #e0e9ed; }
+    .category-copy strong { color: var(--cyan); font-weight: 650; }
+    .category-context__footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 27px; padding-top: 16px; border-top: 1px solid rgba(68,97,111,.42); color: var(--muted); font: 9px/1.4 var(--mono); letter-spacing: .08em; }
+    .category-context__footer span { color: var(--coral); }
+
+    @media (max-width: 880px) {
+      .topic-card { min-height: 164px; padding: 18px; }
+      .topic-card h3 { font-size: 1.45rem; }
+    }
+    @media (max-width: 700px) {
+      .hero--category { min-height: 460px; margin-top: 13px; }
+      .hero--category .hero__content { width: 100%; padding: 56px 24px 70px; }
+      .hero--category h1 { font-size: clamp(3.1rem, 14vw, 5rem); }
+      .hero__breadcrumb { font-size: 8px; margin-bottom: 30px; }
+      .topic-index { padding: 37px 0 12px; }
+      .topic-index__heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .topic-index__heading h2 { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+      .topic-index__note { max-width: none; text-align: left; }
+      .topic-grid { grid-template-columns: 1fr; gap: 11px; }
+      .topic-card { min-height: 116px; padding: 15px 17px 12px; }
+      .topic-card h3 { max-width: none; margin: 9px 0 12px; font-size: 1.4rem; }
+      .topic-card__top { font-size: 8px; }
+      .topic-card__symbol { width: 29px; height: 29px; }
+      .topic-card__foot { padding-top: 9px; font-size: 7px; }
+      .topic-index__caption { font-size: 8px; }
+      .category-context { margin: 24px 0 32px; padding: 23px 18px; }
+      .category-context__head { gap: 14px; padding-bottom: 19px; }
+      .category-context h2 { font-size: clamp(1.9rem, 8.5vw, 2.5rem); }
+      .category-context__dek { font-size: 12px; }
+      .category-stamp { flex-basis: 58px; padding: 8px 5px; }
+      .category-stamp strong { font-size: 23px; }
+      .category-copy { padding-top: 21px; }
+      .category-copy p { font-size: 12px; line-height: 1.8; }
+      .category-copy .category-lead { font-size: 14px; }
+      .category-copy h3 { margin-top: 27px; font-size: 19px; }
+      .category-context__footer { font-size: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Afterlife Roleplay — página inicial da Lore Wiki">
+        <span class="brand__mark" aria-hidden="true">A//</span>
+        <span class="brand__text"><strong>AFTERLIFE</strong><small>ROLEPLAY // LORE DATABASE</small></span>
+      </a>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="index.html">Página inicial</a>
+        <a href="#subsecoes">Verbetes</a>
+        <a href="#contexto">Contexto</a>
+      </nav>
+      <span class="topbar__signal"><i aria-hidden="true"></i> SINAL ABERTO</span>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero hero--category" id="topo" aria-labelledby="category-title">
+        <img class="hero__image" src="https://cdn.mos.cms.futurecdn.net/YV49MZ9jpjhTJVkmc4R2HP-2560-80.jpg" alt="Vista panorâmica noturna de Night City, com arranha-céus iluminados por anúncios e letreiros neon." fetchpriority="high" onerror="this.style.display='none'">
+        <div class="hero__veil" aria-hidden="true"></div>
+        <div class="hero__content">
+          <p class="hero__breadcrumb"><a href="index.html">LORE WIKI</a><span>/</span> CATEGORIA 01 <span>/</span> ACESSO PÚBLICO</p>
+          <p class="eyebrow">/// AFL.DOSSIÊ_URBANO // NC-2077</p>
+          <p class="hero__pretitle">Arquivo de campo // vida cotidiana e estrutura social</p>
+          <h1 id="category-title">A CIDADE E<br>SEUS <span>MORADORES.</span></h1>
+          <p class="hero__lead">Uma cidade é feita de concreto, contratos e gente tentando chegar viva ao fim do expediente. Night City tem os três — em proporções discutíveis.</p>
+          <div class="hero__telemetry" aria-label="Metadados da seção">
+            <span><b>CANAL</b> afl.cidade_moradores</span><span><b>STATUS</b> sincronizado</span><span><b>ACESSO</b> aberto</span>
+          </div>
+        </div>
+        <div class="hero__image-caption">NIGHT CITY // REGISTRO VISUAL // <a href="https://www.pcgamer.com/heres-some-beautiful-new-cyberpunk-2077-concept-art/" target="_blank" rel="noopener noreferrer">fonte da imagem</a></div>
+        <div class="hero__index" aria-hidden="true"><span>01</span><i></i><span>NC</span></div>
+      </section>
+
+      <section class="topic-index" id="subsecoes" aria-labelledby="topic-title">
+        <div class="topic-index__heading">
+          <div>
+            <p class="section-code">/// AFL.ÍNDICE // CATEGORIA_01</p>
+            <h2 id="topic-title">Escolha seu assunto.</h2>
+          </div>
+          <p class="topic-index__note">03 verbetes vinculados // navegação em preparação</p>
+        </div>
+
+        <div class="topic-grid">
+          <article class="topic-card" aria-label="Verbete Night City, em preparação">
+            <div class="topic-card__top"><span class="topic-card__index">01 // TERRITÓRIO</span><span class="topic-card__symbol" aria-hidden="true">🟏</span></div>
+            <h3>Night City</h3>
+            <div class="topic-card__foot"><span>VERBETE EM PREPARAÇÃO</span><b aria-hidden="true">↗</b></div>
+          </article>
+          <article class="topic-card" aria-label="Verbete Empresas dos cidadãos, em preparação">
+            <div class="topic-card__top"><span class="topic-card__index">02 // ECONOMIA LOCAL</span><span class="topic-card__symbol" aria-hidden="true">🟏</span></div>
+            <h3>Empresas dos cidadãos</h3>
+            <div class="topic-card__foot"><span>VERBETE EM PREPARAÇÃO</span><b aria-hidden="true">↗</b></div>
+          </article>
+          <article class="topic-card" aria-label="Verbete Pessoas da cidade, em preparação">
+            <div class="topic-card__top"><span class="topic-card__index">03 // POPULAÇÃO</span><span class="topic-card__symbol" aria-hidden="true">🟏</span></div>
+            <h3>Pessoas da cidade</h3>
+            <div class="topic-card__foot"><span>VERBETE EM PREPARAÇÃO</span><b aria-hidden="true">↗</b></div>
+          </article>
+        </div>
+        <p class="topic-index__caption">/// Os cartões representam subpáginas do arquivo. Os destinos serão conectados quando os verbetes forem desenvolvidos.</p>
+      </section>
+
+      <article class="category-context" id="contexto" aria-labelledby="context-title">
+        <header class="category-context__head">
+          <div>
+            <p class="section-code">/// AFL.REPORTAGEM // VIDA NA CIDADE</p>
+            <h2 id="context-title">Viver aqui é um<br>negócio de risco.</h2>
+            <p class="category-context__dek">Uma nota sobre quem mantém as portas abertas em Night City — e sobre quanto custa continuar fazendo isso.</p>
+          </div>
+          <div class="category-stamp" aria-label="Reportagem, edição 2077"><span>EDIÇÃO</span><strong>00</strong><small>REPORTAGEM</small></div>
+        </header>
+
+        <div class="category-copy">
+          <p class="category-lead">Há quem chame Night City de terra das oportunidades. Em geral, quem diz isso está vendendo alguma coisa — ou nunca precisou pagar aluguel por aqui.</p>
+
+          <p>Fora dos organogramas das megacorporações existe uma camada intermediária da sociedade americana: gente que não encontrou, não quis ou não conseguiu um lugar no grande escritório do século XXI. Em vez de entregar corpo e alma a uma empresa, essas pessoas tentam tocar o próprio negócio. Restaurantes, clubes, cafeterias, oficinas, garagens, lojas de penhores, estúdios de <em>braindance</em> e pequenas clínicas de cibernética compõem o modesto ecossistema de quem prefere ser o próprio chefe — inclusive quando isso significa ser também o próprio contador, segurança e equipe de limpeza.</p>
+
+          <h3>Pequeno negócio, grande coragem — ou pouca alternativa</h3>
+          <p>Seus proprietários costumam ser cidadãos comuns, cumpridores da lei e interessados em uma ideia quase revolucionária: ganhar dinheiro sem assinar a própria existência em um contrato corporativo. Alguns conseguem prosperar, ao menos por algum tempo. Apesar da expansão contínua das megacorporações, os negócios privados ainda empregam uma parcela considerável da população. E, depois dos estragos das guerras corporativas, o poder das grandes empresas sobre a sociedade enfraqueceu o suficiente para abrir espaço a uma nova rodada de empreendedores. A liberdade econômica voltou. O departamento de atendimento ao cliente, infelizmente, continua sendo você mesmo.</p>
+
+          <h3>Independência tem uma taxa mensal</h3>
+          <p>O problema é que o pequeno empresário geralmente precisa morar onde o aluguel cabe no caixa: distritos mais pobres, com segurança bem menos confiável. Também paga do próprio bolso seus seguros sociais e médicos, porque não há departamento de benefícios esperando por ele. Sem a proteção corporativa, alguns acabam pagando taxas de proteção a grupos criminosos locais. Nos subúrbios, ainda existe a possibilidade de receber a visita indesejada de nômades vindos de fora da cidade. Em Night City, portanto, abrir uma loja pode significar contratar um contador, um plano de saúde e, dependendo do bairro, uma segunda contabilidade para explicar os pagamentos à gangue da esquina.</p>
+
+          <h3>A nova classe média: o nome é otimista</h3>
+          <p>Na parte mais baixa desse segmento está o que se convencionou chamar de <strong>“nova classe média” do século XXI</strong>. O rótulo é generoso: trata-se de pessoas à beira da pobreza, com pouca instrução, em sua maioria desempregadas e com dificuldades para garantir a própria subsistência. Para sobreviver, algumas administram negócios duvidosos ou abertamente ilegais, tentando ficar fora do radar da polícia e do crime organizado — duas instituições que, por motivos diferentes, raramente oferecem programas de fidelidade.</p>
+          <p>Para esse grupo, a distância entre um negócio de fachada e uma atividade criminosa pode ser curta; a distância até um emprego estável, bem maior. Hoje em dia, ter qualquer trabalho já é considerado um privilégio. Não é exatamente o sonho corporativo que aparece nos anúncios, mas é o suficiente para pagar a próxima semana. E, nesta cidade, isso já conta como uma vitória.</p>
+        </div>
+
+        <footer class="category-context__footer"><span>/// AFL.ARQUIVO_SOCIAL</span><span>FIM DA REPORTAGEM // NIGHT CITY, 2077</span></footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span><strong class="site-footer__brand">AFTERLIFE ROLEPLAY</strong> // LORE DATABASE</span>
+      <span>ARQUIVO PÚBLICO // NIGHT CITY // 2077</span>
+    </footer>
+  </div>
+</body>
+</html>
